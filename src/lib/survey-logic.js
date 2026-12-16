@@ -76,3 +76,42 @@ export function serialize(answers) {
   }
   return out
 }
+
+const short = (t, n = 90) => (t.length > n ? t.slice(0, n - 1) + '…' : t)
+const text = (v, extra) =>
+  Array.isArray(v)
+    ? v.map((x) => (x === OTHER ? `Otro: ${extra ?? ''}` : x)).join('; ')
+    : v === OTHER
+      ? `Otro: ${extra ?? ''}`
+      : (v ?? '')
+
+/**
+ * Una fila plana para Google Sheets. Incluye todas las preguntas (también las
+ * condicionales) para que las columnas sean siempre las mismas.
+ */
+export function toSheetRow(answers, estado) {
+  const row = { Fecha: new Date().toISOString(), Estado: estado }
+  for (const s of STEPS) {
+    if (s.type === 'info') continue
+    const label = `${s.id} · ${short(s.title)}`
+    const v = answers[s.id]
+    const extra = answers[otherKey(s.id)]
+    if (s.type === 'matrix') {
+      s.rows.forEach((r, i) => {
+        row[`${s.id}.${i + 1} · ${short(r, 60)} (${short(s.title, 40)})`] = v?.[i] ?? ''
+      })
+    } else if (s.type === 'rank') {
+      s.rankLabels.forEach((l, i) => {
+        row[`${s.id}.${i + 1} · Atributo en posición ${i + 1} (${l.toLowerCase()})`] = v?.[i] ?? ''
+      })
+    } else if (s.type === 'file') {
+      row[label] = v?.name ?? ''
+    } else {
+      row[label] = text(v, extra)
+    }
+  }
+  const t = answers.__techno
+  row['Tecnomecánica · vencimiento (simulado)'] = t?.vencimiento ?? ''
+  row['Tecnomecánica · verificada'] = t ? (answers.placa_verif === monthName(t.vencimiento) ? 'Si' : 'No') : ''
+  return row
+}

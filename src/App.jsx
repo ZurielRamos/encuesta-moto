@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { SECTIONS, SURVEY_TITLE } from './data/survey'
-import { buildMonthOptions, fetchTecnomecanica } from './lib/api'
-import { getVisibleSteps, serialize, validateStep } from './lib/survey-logic'
+import { buildMonthOptions, fetchTecnomecanica, sendToSheet } from './lib/api'
+import { getVisibleSteps, serialize, toSheetRow, validateStep } from './lib/survey-logic'
 import { Backdrop, Button, Logo, ProgressBar, Screen, SectionRail } from './components/Chrome'
 import { FileField, Info, Matrix, MultiChoice, Rank, Scale, SingleChoice, TextField } from './components/inputs'
 
@@ -38,6 +38,7 @@ export default function App() {
     const prev = JSON.parse(localStorage.getItem('sillines-2026') ?? '[]')
     localStorage.setItem('sillines-2026', JSON.stringify([...prev, payload]))
     console.info('Respuesta registrada', payload)
+    sendToSheet(toSheetRow(final, estado))
   }, [])
 
   const finish = useCallback(

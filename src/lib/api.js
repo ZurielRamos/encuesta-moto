@@ -43,3 +43,27 @@ export function buildMonthOptions(vencimiento) {
   const others = shuffle(MESES.filter((m) => m !== correct)).slice(0, 3)
   return shuffle([correct, ...others])
 }
+
+const SHEETS_URL = import.meta.env?.VITE_SHEETS_URL
+const SHEETS_TOKEN = import.meta.env?.VITE_SHEETS_TOKEN
+
+/**
+ * Envía una fila al Apps Script que la agrega a la hoja de Drive.
+ * Usa text/plain y no-cors: Apps Script no responde cabeceras CORS, y así se evita el preflight.
+ * Devuelve false si no hay URL configurada o si falla la red.
+ */
+export async function sendToSheet(row) {
+  if (!SHEETS_URL) return false
+  try {
+    await fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ token: SHEETS_TOKEN, row }),
+    })
+    return true
+  } catch {
+    return false
+  }
+}
