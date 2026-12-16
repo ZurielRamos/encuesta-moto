@@ -6,8 +6,8 @@ import { monthName } from '../lib/api'
 export const SURVEY_TITLE = 'SILLINES 2026'
 
 export const SECTIONS = [
-  { id: 'enc', label: 'Encuestador' },
   { id: 'aut', label: 'Autorización' },
+  { id: 'contacto', label: 'Tus datos' },
   { id: 'I', label: 'La moto y su uso' },
   { id: 'II', label: 'Relación con el sillín' },
   { id: 'III', label: 'Telas frías' },
@@ -76,11 +76,6 @@ export const CONSENT_TEXT = [
 ]
 
 export const STEPS = [
-  // ───────────── Encuestador
-  { id: 'nacion_tt', section: 'enc', type: 'single', title: '¿Haces parte de Nación TT?', options: SI_NO, required: true },
-  { id: 'enc_nombre', section: 'enc', type: 'text', title: 'Nombre del encuestador', required: true },
-  { id: 'enc_cedula', section: 'enc', type: 'text', title: 'Cédula del encuestador', inputMode: 'numeric', required: true },
-
   // ───────────── Autorización
   {
     id: 'aut_info', section: 'aut', type: 'info',
@@ -101,6 +96,12 @@ export const STEPS = [
     hint: 'Tu información será de uso exclusivo y confidencial solamente para este estudio. Eventualmente podrías ser contactado para el control de calidad.',
     options: SI_NO,
   },
+
+  // ───────────── Datos de contacto
+  { id: 'q25', section: 'contacto', type: 'text', required: true, title: 'Nombre completo', autoComplete: 'name' },
+  { id: 'q26', section: 'contacto', type: 'text', required: false, title: 'Teléfono', inputMode: 'tel', autoComplete: 'tel' },
+  { id: 'q27', section: 'contacto', type: 'email', required: true, title: 'Correo electrónico', autoComplete: 'email' },
+  { id: 'q28', section: 'contacto', type: 'text', required: true, title: 'Ciudad', autoComplete: 'address-level2' },
 
   // ───────────── I
   {
@@ -291,27 +292,23 @@ export const STEPS = [
   { id: 'q24_2', section: 'VI', type: 'text', required: true, long: true, title: '24.2 ¿Podrías decirnos por qué diste esta calificación?', showIf: (a) => a.q24 === 'Si' },
 
   // ───────────── VII
-  { id: 'q25', section: 'VII', type: 'text', required: true, title: '25. Nombre', autoComplete: 'name' },
-  { id: 'q26', section: 'VII', type: 'text', required: false, title: '26. Teléfono', inputMode: 'tel', autoComplete: 'tel' },
-  { id: 'q27', section: 'VII', type: 'email', required: true, title: '27. Email', autoComplete: 'email' },
-  { id: 'q28', section: 'VII', type: 'text', required: true, title: '28. Ciudad', autoComplete: 'address-level2' },
   {
     id: 'q29', section: 'VII', type: 'single', required: true,
-    title: '29. Cuéntanos tu edad',
+    title: '25. Cuéntanos tu edad',
     options: ['18 a 25 años', '26 a 35 años', '36 a 50 años', '51 a 70 años', 'Mayor de 71 años'],
   },
-  { id: 'q30', section: 'VII', type: 'single', required: true, title: '30. Género', options: ['Hombre', 'Mujer'], other: 'Otro (especifique)' },
-  { id: 'q31', section: 'VII', type: 'text', required: true, title: '31. Cuéntanos cuál es tu ocupación' },
+  { id: 'q30', section: 'VII', type: 'single', required: true, title: '26. Género', options: ['Hombre', 'Mujer'], other: 'Otro (especifique)' },
+  { id: 'q31', section: 'VII', type: 'text', required: true, title: '27. Cuéntanos cuál es tu ocupación' },
   {
     id: 'q32', section: 'VII', type: 'single', required: true, columns: 3,
-    title: '32. ¿En cuál estrato vives?',
+    title: '28. ¿En cuál estrato vives?',
     options: ['1', '2', '3', '4', '5', '6'],
     compact: true,
   },
   {
     id: 'archivo', section: 'VII', type: 'file', required: false,
-    title: 'Archivo de la moto',
-    hint: 'Encuestador: verifica el modelo de la moto de la persona encuestada. Podría hacer parte del video testimonial.',
+    title: 'Carga un archivo de tu moto',
+    hint: 'Verifica que el modelo de tu moto esté en la lista. Podría hacer parte del video testimonial.',
     models: [
       'AKT - TT200', 'AKT - FLEX', 'AKT - TTR 125', 'AKT - TTR 200', 'AKT - CR4 200',
       'AKT - CR4 150', 'AKT - CR4 125', 'AKT - DYNAMIC RX', 'AKT - NKD 125', 'AKT - DYNAMIC PRO',
