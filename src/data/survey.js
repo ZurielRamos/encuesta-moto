@@ -94,10 +94,14 @@ export const STEPS = [
   },
 
   // ───────────── Datos de contacto
-  { id: 'q25', section: 'contacto', type: 'text', required: true, title: 'Nombre completo', autoComplete: 'name' },
-  { id: 'q26', section: 'contacto', type: 'text', required: false, title: 'Teléfono', inputMode: 'tel', autoComplete: 'tel' },
+  { id: 'q25', section: 'contacto', type: 'text', required: true, title: 'Nombre completo', autoComplete: 'name',
+    mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe tu nombre usando solo letras' },
+  { id: 'q26', section: 'contacto', type: 'text', required: false, title: 'Teléfono celular (WhatsApp)', inputMode: 'numeric', autoComplete: 'tel-national',
+    mask: 'phoneCO', prefix: '+57', placeholder: '300 123 4567',
+    pattern: /^3\d{2} \d{3} \d{4}$/, patternMsg: 'Escribe un celular colombiano de 10 dígitos que empiece por 3' },
   { id: 'q27', section: 'contacto', type: 'email', required: true, title: 'Correo electrónico', autoComplete: 'email' },
-  { id: 'q28', section: 'contacto', type: 'text', required: true, title: 'Ciudad', autoComplete: 'address-level2' },
+  { id: 'q28', section: 'contacto', type: 'text', required: true, title: 'Ciudad', autoComplete: 'address-level2',
+    mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe la ciudad usando solo letras' },
 
   // ───────────── I
   {

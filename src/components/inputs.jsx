@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { NA, OTHER, otherKey } from '../lib/survey-logic'
+import { MASKS, caretAfterMask } from '../lib/masks'
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const spring = { type: 'spring', stiffness: 500, damping: 32 }
@@ -20,6 +21,25 @@ const fieldClass =
 
 export function TextField({ step, value = '', onChange }) {
   const ref = useRef(null)
+  const caret = useRef(null)
+
+  // Recoloca el cursor después de aplicar la máscara (si no, salta al final).
+  useLayoutEffect(() => {
+    if (caret.current === null || !ref.current) return
+    ref.current.setSelectionRange(caret.current, caret.current)
+    caret.current = null
+  }, [value])
+
+  const handleChange = (e) => {
+    let v = e.target.value
+    if (step.uppercase) v = v.toUpperCase().replace(/\s/g, '')
+    if (step.mask) {
+      const raw = v
+      v = MASKS[step.mask](raw)
+      caret.current = caretAfterMask(raw, e.target.selectionStart ?? raw.length, v, step.mask)
+    }
+    onChange(v)
+  }
   useEffect(() => {
     const t = setTimeout(() => ref.current?.focus({ preventScroll: true }), 350)
     return () => clearTimeout(t)
@@ -28,9 +48,9 @@ export function TextField({ step, value = '', onChange }) {
   const common = {
     ref,
     value,
-    onChange: (e) => onChange(step.uppercase ? e.target.value.toUpperCase().replace(/\s/g, '') : e.target.value),
+    onChange: handleChange,
     maxLength: step.maxLength,
-    placeholder: 'Escribe tu respuesta…',
+    placeholder: step.placeholder ?? 'Escribe tu respuesta…',
     className: fieldClass,
   }
   return (
@@ -38,13 +58,21 @@ export function TextField({ step, value = '', onChange }) {
       {step.long ? (
         <textarea {...common} rows={4} className={`${fieldClass} min-h-32 resize-none py-3.5`} />
       ) : (
-        <input
-          {...common}
-          type={step.type === 'email' ? 'email' : 'text'}
-          inputMode={step.inputMode ?? (step.type === 'email' ? 'email' : undefined)}
-          autoComplete={step.autoComplete ?? 'off'}
-          className={`${fieldClass} h-[3.45rem] sm:h-16 sm:text-lg ${step.uppercase ? 'font-semibold uppercase tracking-[0.3em]' : ''}`}
-        />
+        <div className="relative">
+          {step.prefix && (
+            <span className="pointer-events-none absolute inset-y-0 left-4 flex items-center gap-3 font-body text-[0.95rem] font-semibold text-[#222]/70 sm:text-lg">
+              {step.prefix}
+              <span className="h-6 w-px bg-[#222]/20" />
+            </span>
+          )}
+          <input
+            {...common}
+            type={step.type === 'email' ? 'email' : step.mask === 'phoneCO' ? 'tel' : 'text'}
+            inputMode={step.inputMode ?? (step.type === 'email' ? 'email' : undefined)}
+            autoComplete={step.autoComplete ?? 'off'}
+            className={`${fieldClass} h-[3.45rem] sm:h-16 sm:text-lg ${step.prefix ? 'pl-[4.6rem] tracking-wider sm:pl-20' : ''} ${step.uppercase ? 'font-semibold uppercase tracking-[0.3em]' : ''}`}
+          />
+        </div>
       )}
     </motion.div>
   )

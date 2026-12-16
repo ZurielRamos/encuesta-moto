@@ -29,7 +29,7 @@ export function validateStep(step, answers) {
       return null
     case 'text':
       if (step.required && !v?.trim()) return empty
-      if (step.pattern && !step.pattern.test(v.trim())) return step.patternMsg
+      if (step.pattern && v?.trim() && !step.pattern.test(v.trim())) return step.patternMsg
       return null
     case 'email':
       if (!v?.trim()) return empty
