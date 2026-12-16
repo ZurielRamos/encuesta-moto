@@ -204,6 +204,7 @@ export default function App() {
             <Closing
               title="¡Muchas Gracias!"
               text="Se ha enviado tu respuesta. Tu opinión es importante para nosotros."
+              note="Nos estaremos comunicando contigo para validar la encuesta y concretar el pago de tu bono de gasolina."
               ok
             />
           </Screen>
@@ -316,7 +317,7 @@ function Welcome({ onStart }) {
   )
 }
 
-function Closing({ title, text, button, onClick, ok }) {
+function Closing({ title, text, note, button, onClick, ok }) {
   return (
     <div className="grid min-h-[60svh] place-items-center text-center">
       <div className="max-w-xl">
@@ -330,6 +331,19 @@ function Closing({ title, text, button, onClick, ok }) {
         </svg>
         <h1 className="text-4xl font-light sm:text-5xl">{title}</h1>
         <p className="mt-4 font-body text-white/70">{text}</p>
+        {note && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.3, duration: 0.5 }}
+            className="mx-auto mt-8 flex max-w-md items-start gap-3 rounded-[10px] border border-coral/30 bg-coral/[0.06] px-5 py-4 text-left"
+          >
+            <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-coral" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm0 1l8 7 8-7" />
+            </svg>
+            <p className="font-body text-sm leading-relaxed text-white/80">{note}</p>
+          </motion.div>
+        )}
         {button && (
           <Button onClick={onClick} className="mt-10 uppercase tracking-wide">
             {button}
