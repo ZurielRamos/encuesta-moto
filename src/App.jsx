@@ -204,8 +204,6 @@ export default function App() {
             <Closing
               title="¡Muchas Gracias!"
               text="Se ha enviado tu respuesta. Tu opinión es importante para nosotros."
-              button="Tomar otra respuesta"
-              onClick={restart}
               ok
             />
           </Screen>
@@ -332,9 +330,11 @@ function Closing({ title, text, button, onClick, ok }) {
         </svg>
         <h1 className="text-4xl font-light sm:text-5xl">{title}</h1>
         <p className="mt-4 font-body text-white/70">{text}</p>
-        <Button onClick={onClick} className="mt-10 uppercase tracking-wide">
-          {button}
-        </Button>
+        {button && (
+          <Button onClick={onClick} className="mt-10 uppercase tracking-wide">
+            {button}
+          </Button>
+        )}
       </div>
     </div>
   )
