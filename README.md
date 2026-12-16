@@ -5,22 +5,15 @@ npm install
 npm run dev
 ```
 
-## Guardar las respuestas en Google Sheets
+## Configuración (en el código)
 
-1. Crea una hoja de cálculo en Drive.
-2. Menú **Extensiones → Apps Script**. Pega el contenido de `apps-script/Code.gs` y guarda.
-3. (Opcional, recomendado) **Configuración del proyecto → Propiedades del script → Añadir propiedad**: `TOKEN` con un valor secreto cualquiera.
-4. **Implementar → Nueva implementación → Aplicación web**. Ejecutar como: *Yo*. Quién tiene acceso: *Cualquier persona*. Copia la URL que termina en `/exec`.
-5. Crea un archivo `.env` en la raíz del proyecto:
+- `src/lib/api.js` → `SHEETS_URL`: URL de la aplicación web de Apps Script donde se guardan las respuestas.
+- `src/lib/api.js` → `STRICT_PLATE_CHECK`: `true` corta la encuesta si el mes de la tecnomecánica no coincide.
 
-   ```
-   VITE_SHEETS_URL=https://script.google.com/macros/s/XXXX/exec
-   VITE_SHEETS_TOKEN=el-mismo-valor-del-paso-3
-   ```
-6. Reinicia `npm run dev` (o vuelve a compilar y desplegar). Las variables `VITE_` se incrustan al compilar.
+## Hoja de Google Sheets
 
-Cada encuesta agrega una fila en la hoja `Respuestas`. Las columnas se crean solas en la primera respuesta. Si cambias el código del script, hay que crear una **nueva versión** de la implementación.
+El script está en `apps-script/Code.gs`. Se pega en **Extensiones → Apps Script** de la hoja y se implementa como aplicación web con acceso para *Cualquier persona*.
 
-Se guarda una fila por cada encuesta completa y por cada una terminada antes de tiempo (columna `Estado`: `completa` o `terminada`).
+Cada encuesta agrega una fila en la hoja `Respuestas` y las columnas se crean solas. La columna `Estado` indica `completa` o `terminada`. Si cambias el script, crea una **nueva versión** de la implementación.
 
-Aunque el envío falle, cada respuesta queda también en `localStorage` (clave `sillines-2026`).
+Como respaldo, cada respuesta queda también en `localStorage` (clave `sillines-2026`).

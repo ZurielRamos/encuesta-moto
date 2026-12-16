@@ -1,9 +1,9 @@
 // Simulación de una API que devuelve el vencimiento de la tecnomecánica por placa.
 // Para conectar la API real, reemplaza el cuerpo de `fetchTecnomecanica`.
 
-// Si es false (por defecto) la verificación del mes nunca corta la encuesta,
-// para poder recorrerla completa. Actívala con VITE_STRICT_PLATE_CHECK=true.
-export const STRICT_PLATE_CHECK = import.meta.env?.VITE_STRICT_PLATE_CHECK === 'true'
+// false: la verificación del mes nunca corta la encuesta (para poder recorrerla completa).
+// true: la encuesta termina si el mes elegido no coincide con la placa.
+export const STRICT_PLATE_CHECK = false
 
 export const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
@@ -44,23 +44,22 @@ export function buildMonthOptions(vencimiento) {
   return shuffle([correct, ...others])
 }
 
-const SHEETS_URL = import.meta.env?.VITE_SHEETS_URL
-const SHEETS_TOKEN = import.meta.env?.VITE_SHEETS_TOKEN
+const SHEETS_URL =
+  'https://script.google.com/macros/s/AKfycbwULI6GRDQK5oqqEi1EnRH91mIkuO50jZUeutbhiWkTfESTKZpNPtsF7zVBuLTpOSdG/exec'
 
 /**
  * Envía una fila al Apps Script que la agrega a la hoja de Drive.
  * Usa text/plain y no-cors: Apps Script no responde cabeceras CORS, y así se evita el preflight.
- * Devuelve false si no hay URL configurada o si falla la red.
+ * Devuelve false si falla la red.
  */
 export async function sendToSheet(row) {
-  if (!SHEETS_URL) return false
   try {
     await fetch(SHEETS_URL, {
       method: 'POST',
       mode: 'no-cors',
       keepalive: true,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ token: SHEETS_TOKEN, row }),
+      body: JSON.stringify({ row }),
     })
     return true
   } catch {
