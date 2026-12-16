@@ -4,7 +4,7 @@ import { SECTIONS, SURVEY_TITLE } from './data/survey'
 import { buildMonthOptions, fetchTecnomecanica, sendToSheet } from './lib/api'
 import { getVisibleSteps, serialize, toSheetRow, validateStep } from './lib/survey-logic'
 import { Backdrop, Button, Logo, ProgressBar, Screen, SectionRail } from './components/Chrome'
-import { FileField, Info, Matrix, MultiChoice, Rank, Scale, SingleChoice, TextField } from './components/inputs'
+import { Info, Matrix, MultiChoice, Rank, Scale, SingleChoice, TextField } from './components/inputs'
 
 const AUTO_ADVANCE_MS = 420
 
@@ -71,7 +71,7 @@ export default function App() {
           setLoading(true)
           try {
             const data = await fetchTecnomecanica(plate)
-            const techno = { ...data, options: buildMonthOptions(data.vencimiento) }
+            const techno = { ...data, options: buildMonthOptions() }
             const { placa_verif, ...rest } = current
             current = { ...rest, __techno: techno }
             setAnswers(current)
@@ -384,8 +384,6 @@ function StepBody({ step: rawStep, answers, setValue, setExtra, error, shake, lo
         return <Matrix step={step} value={v} onChange={(val) => setValue(step.id, val)} />
       case 'rank':
         return <Rank step={step} value={v} onChange={(val) => setValue(step.id, val)} />
-      case 'file':
-        return <FileField step={step} value={v} onChange={(val) => setValue(step.id, val)} />
       default:
         return null
     }

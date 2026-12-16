@@ -1,5 +1,5 @@
 // Definición del cuestionario SILLINES 2026.
-// Tipos de paso: info | single | multi | text | email | scale | matrix | rank | file
+// Tipos de paso: info | single | multi | text | email | scale | matrix | rank
 
 import { monthName, STRICT_PLATE_CHECK } from '../lib/api'
 
@@ -121,7 +121,7 @@ export const STEPS = [
     patternMsg: 'Escribe una placa válida (ej. ABC12D)',
   },
   {
-    id: 'placa_verif', section: 'I', type: 'single', required: true, dynamic: 'techno', columns: 2,
+    id: 'placa_verif', section: 'I', type: 'single', required: true, dynamic: 'techno', columns: 3,
     title: '¿En qué mes vence la revisión técnico-mecánica de tu moto?',
     hint: 'Elige el mes de vencimiento que aparece en tu documento.',
     options: [],
@@ -307,15 +307,5 @@ export const STEPS = [
     title: '28. ¿En cuál estrato vives?',
     options: ['1', '2', '3', '4', '5', '6'],
     compact: true,
-  },
-  {
-    id: 'archivo', section: 'VII', type: 'file', required: false,
-    title: 'Carga un archivo de tu moto',
-    hint: 'Verifica que el modelo de tu moto esté en la lista. Podría hacer parte del video testimonial.',
-    models: [
-      'AKT - TT200', 'AKT - FLEX', 'AKT - TTR 125', 'AKT - TTR 200', 'AKT - CR4 200',
-      'AKT - CR4 150', 'AKT - CR4 125', 'AKT - DYNAMIC RX', 'AKT - NKD 125', 'AKT - DYNAMIC PRO',
-      'AKT - VOGE RALLY 300', 'HERO - ECO DELUXE', 'HERO - HUNK 125 R', 'HERO - HUNK 160 4V', 'YAMAHA - NMAX',
-    ],
   },
 ]

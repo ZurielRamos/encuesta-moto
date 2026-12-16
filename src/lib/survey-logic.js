@@ -17,7 +17,6 @@ export function validateStep(step, answers) {
 
   switch (step.type) {
     case 'info':
-    case 'file':
       return null
     case 'single':
       if (!v) return empty
@@ -59,8 +58,7 @@ export function serialize(answers) {
     if (s.type === 'info') continue
     let v = answers[s.id]
     if (v === undefined) continue
-    if (s.type === 'file') v = v?.name ?? null
-    else if (s.type === 'matrix') v = Object.fromEntries(s.rows.map((r, i) => [r, v[i]]))
+    if (s.type === 'matrix') v = Object.fromEntries(s.rows.map((r, i) => [r, v[i]]))
     else if (s.type === 'rank') v = v.map((o, i) => ({ posicion: i + 1, atributo: o }))
     const extra = answers[otherKey(s.id)]
     out[s.id] = extra ? { respuesta: v, otro: extra } : v
@@ -104,8 +102,6 @@ export function toSheetRow(answers, estado) {
       s.rankLabels.forEach((l, i) => {
         row[`${s.id}.${i + 1} · Atributo en posición ${i + 1} (${l.toLowerCase()})`] = v?.[i] ?? ''
       })
-    } else if (s.type === 'file') {
-      row[label] = v?.name ?? ''
     } else {
       row[label] = text(v, extra)
     }

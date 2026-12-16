@@ -20,15 +20,6 @@ function hash(str) {
   return h
 }
 
-function shuffle(arr) {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
-
 /** Devuelve { placa, vencimiento (ISO) }. Misma placa => misma fecha. */
 export async function fetchTecnomecanica(placa) {
   await sleep(1100 + Math.random() * 700)
@@ -37,11 +28,9 @@ export async function fetchTecnomecanica(placa) {
   return { placa, vencimiento: d.toISOString().slice(0, 10) }
 }
 
-/** 4 meses: el correcto y 3 distintos al azar, en orden aleatorio. */
-export function buildMonthOptions(vencimiento) {
-  const correct = monthName(vencimiento)
-  const others = shuffle(MESES.filter((m) => m !== correct)).slice(0, 3)
-  return shuffle([correct, ...others])
+/** Los 12 meses en orden; el correcto es el de `vencimiento`. */
+export function buildMonthOptions() {
+  return [...MESES]
 }
 
 const SHEETS_URL =
