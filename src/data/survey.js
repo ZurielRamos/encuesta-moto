@@ -108,6 +108,9 @@ export const STEPS = [
     id: 'q1', section: 'I', type: 'single', required: true,
     title: '1. ¿Podrías por favor informarnos si actualmente conduces una motocicleta de manera habitual?',
     options: SI_NO,
+    endWhen: (a) => a.q1 === 'No',
+    endTitle: 'Gracias por tu tiempo',
+    endText: 'Esta encuesta es solamente para personas que manejan moto de manera habitual, por lo que no podemos continuar.',
   },
   {
     id: 'placa', section: 'I', type: 'text', required: true, lookup: true,
