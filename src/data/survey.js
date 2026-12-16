@@ -86,6 +86,7 @@ export const STEPS = [
     id: 'aut_a', section: 'aut', type: 'single', required: true,
     title: 'A. ¿Nos autorizas de manera expresa e inequívoca para mantener y manejar toda tu información?',
     hint: 'Tu información será de uso exclusivo y confidencial solamente para este estudio. Eventualmente podrías volver a ser contactado para el control de calidad.',
+    notice: '¡Importante! Una vez hayas completado la encuesta, nos pondremos nuevamente en contacto contigo para gestionar el pago correspondiente. Por eso, es fundamental que registres un número de celular actualizado y con WhatsApp activo, ya que nos comunicaremos contigo por este medio para solicitarte la información necesaria para realizar el pago.',
     options: SI_NO,
     endWhen: (a) => a.aut_a === 'No',
     endTitle: 'Gracias por tu tiempo',

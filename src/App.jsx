@@ -423,6 +423,23 @@ function StepBody({ step: rawStep, answers, setValue, setExtra, error, shake, lo
         </motion.p>
       )}
 
+      {step.notice && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2, duration: 0.45 }}
+          className="mt-6 flex max-w-2xl items-start gap-3 rounded-[10px] border border-coral/30 bg-coral/[0.06] px-4 py-3.5"
+        >
+          <svg viewBox="0 0 24 24" className="mt-0.5 size-5 shrink-0 text-coral" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v5M12 16.5v.01" />
+          </svg>
+          <p className="font-body text-sm leading-relaxed text-white/80">
+            <span className="font-semibold text-white">{step.notice.split('! ')[0]}!</span> {step.notice.split('! ').slice(1).join('! ')}
+          </p>
+        </motion.div>
+      )}
+
       <div className="mt-8">{input}</div>
 
       {loading && (
