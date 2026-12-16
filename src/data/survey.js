@@ -85,16 +85,11 @@ export const STEPS = [
   {
     id: 'aut_a', section: 'aut', type: 'single', required: true,
     title: 'A. ¿Nos autorizas de manera expresa e inequívoca para mantener y manejar toda tu información?',
+    hint: 'Tu información será de uso exclusivo y confidencial solamente para este estudio. Eventualmente podrías volver a ser contactado para el control de calidad.',
     options: SI_NO,
     endWhen: (a) => a.aut_a === 'No',
     endTitle: 'Gracias por tu tiempo',
     endText: 'Sin tu autorización para el tratamiento de datos no podemos continuar con la encuesta.',
-  },
-  {
-    id: 'aut_b', section: 'aut', type: 'single', required: true,
-    title: 'B. ¿Podrías autorizarnos a volver a ser contactado para efectos de control de calidad?',
-    hint: 'Tu información será de uso exclusivo y confidencial solamente para este estudio. Eventualmente podrías ser contactado para el control de calidad.',
-    options: SI_NO,
   },
 
   // ───────────── Datos de contacto
