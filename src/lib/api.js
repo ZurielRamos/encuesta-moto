@@ -1,6 +1,10 @@
 // Simulación de una API que devuelve el vencimiento de la tecnomecánica por placa.
 // Para conectar la API real, reemplaza el cuerpo de `fetchTecnomecanica`.
 
+// Si es false (por defecto) la verificación del mes nunca corta la encuesta,
+// para poder recorrerla completa. Actívala con VITE_STRICT_PLATE_CHECK=true.
+export const STRICT_PLATE_CHECK = import.meta.env?.VITE_STRICT_PLATE_CHECK === 'true'
+
 export const MESES = [
   'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
   'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre',

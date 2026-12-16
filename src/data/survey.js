@@ -1,7 +1,7 @@
 // Definición del cuestionario SILLINES 2026.
 // Tipos de paso: info | single | multi | text | email | scale | matrix | rank | file
 
-import { monthName } from '../lib/api'
+import { monthName, STRICT_PLATE_CHECK } from '../lib/api'
 
 export const SURVEY_TITLE = 'SILLINES 2026'
 
@@ -117,7 +117,7 @@ export const STEPS = [
     title: '¿En qué mes vence la revisión técnico-mecánica de tu moto?',
     hint: 'Elige el mes de vencimiento que aparece en tu documento.',
     options: [],
-    endWhen: (a) => a.placa_verif !== monthName(a.__techno?.vencimiento),
+    endWhen: (a) => STRICT_PLATE_CHECK && a.placa_verif !== monthName(a.__techno?.vencimiento),
     endTitle: 'No pudimos verificar tu moto',
     endText: 'La información no coincide con la placa ingresada, por lo que no podemos continuar con la encuesta. Gracias por tu tiempo.',
   },
