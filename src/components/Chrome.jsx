@@ -1,15 +1,15 @@
 import { motion, AnimatePresence } from 'motion/react'
-import { SECTIONS, SURVEY_TITLE } from '../data/survey'
+import { SECTIONS } from '../data/survey'
 
 export function Logo() {
   return (
-    <div className="inline-flex items-center gap-3">
-      <svg viewBox="0 0 40 40" className="size-9 sm:size-11" fill="none">
-        <circle cx="20" cy="20" r="15" stroke="#fd6262" strokeWidth="2.5" />
-        <circle cx="20" cy="20" r="6" fill="#fd6262" />
-        <path d="M20 2v6M20 32v6M2 20h6M32 20h6" stroke="#fd6262" strokeWidth="2.5" strokeLinecap="round" />
-      </svg>
-      <span className="font-logo text-xl font-medium leading-none sm:text-2xl">{SURVEY_TITLE}</span>
+    <div className="inline-flex items-center gap-3 sm:gap-4">
+      <img src="/logo.svg" alt="" className="h-9 w-auto sm:h-12" />
+      <span className="font-logo text-lg font-medium leading-[1.1] sm:text-[1.7rem]">
+        Research
+        <br />
+        Control
+      </span>
     </div>
   )
 }
