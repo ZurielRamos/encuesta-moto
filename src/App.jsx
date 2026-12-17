@@ -169,11 +169,21 @@ function Survey() {
 
       <header className="mx-auto flex w-[min(100%-2rem,1285px)] items-center justify-between py-6 sm:py-8">
         <Logo />
-        {phase === 'survey' && (
-          <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-body text-sm tabular-nums text-muted">
-            <span className="text-white">{index + 1}</span> / {steps.length}
-          </motion.span>
-        )}
+        <div className="flex items-center gap-4 sm:gap-6">
+          <a
+            href={PRIVACY_PATH}
+            target="_blank"
+            rel="noreferrer"
+            className="font-body text-xs text-muted underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral"
+          >
+            Tratamiento de datos
+          </a>
+          {phase === 'survey' && (
+            <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-body text-sm tabular-nums text-muted">
+              <span className="text-white">{index + 1}</span> / {steps.length}
+            </motion.span>
+          )}
+        </div>
       </header>
 
       <main className="mx-auto w-[min(100%-2rem,1285px)] pb-32">
