@@ -314,7 +314,7 @@ export const STEPS = [
         mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe tu nombre usando solo letras',
       },
       {
-        id: 'q26', type: 'text', required: false, label: 'Teléfono celular (WhatsApp)', optional: true, span: 2,
+        id: 'q26', type: 'text', required: true, label: 'Teléfono celular (WhatsApp)', span: 2,
         note: 'Este número debe tener WhatsApp activo: te contactaremos por ahí para verificar tu encuesta y realizar el pago de tu bono.',
         inputMode: 'numeric', autoComplete: 'tel-national',
         mask: 'phoneCO', prefix: '+57', placeholder: '300 123 4567',
