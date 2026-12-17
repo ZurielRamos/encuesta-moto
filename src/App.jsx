@@ -329,6 +329,13 @@ function Welcome({ onStart }) {
             ))}
           </div>
         </motion.div>
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.4 }} className="mt-8 font-body text-xs text-muted">
+          Conoce cómo{' '}
+          <a href={PRIVACY_PATH} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-4 transition-colors hover:text-coral hover:decoration-coral">
+            tratamos tus datos personales
+          </a>
+          .
+        </motion.p>
       </div>
     </div>
   )
