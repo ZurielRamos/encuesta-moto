@@ -7,6 +7,7 @@ export const SURVEY_TITLE = 'SILLINES 2026'
 
 export const SECTIONS = [
   { id: 'aut', label: 'Autorización' },
+  { id: 'marca', label: 'Tu moto' },
   { id: 'contacto', label: 'Tus datos' },
   { id: 'I', label: 'La moto y su uso' },
   { id: 'II', label: 'Relación con el sillín' },
@@ -96,6 +97,14 @@ export const STEPS = [
     endText: 'Sin tu autorización para el tratamiento de datos no podemos continuar con la encuesta.',
   },
 
+  // ───────────── Marca de la moto (primera pregunta tras los términos)
+  {
+    id: 'q2', section: 'marca', type: 'single', required: true, columns: 2,
+    title: '1. ¿Por favor dinos cuál es la marca de la motocicleta que utilizas principalmente?',
+    options: ['Bajaj', 'Suzuki', 'Hero', 'Akt motos', 'Honda', 'Yamaha', 'Royal enfield', 'KTM', 'Bmw motorrad', 'Sym'],
+    other: 'Otra (especifique)',
+  },
+
   // ───────────── Datos de contacto (un solo paso)
   {
     id: 'contacto', section: 'contacto', type: 'group',
@@ -123,7 +132,7 @@ export const STEPS = [
   // ───────────── I
   {
     id: 'q1', section: 'I', type: 'single', required: true,
-    title: '1. ¿Podrías por favor informarnos si actualmente conduces una motocicleta de manera habitual?',
+    title: '2. ¿Podrías por favor informarnos si actualmente conduces una motocicleta de manera habitual?',
     options: SI_NO,
     endWhen: (a) => a.q1 === 'No',
     endTitle: 'Gracias por tu tiempo',
@@ -145,12 +154,6 @@ export const STEPS = [
     endWhen: (a) => STRICT_PLATE_CHECK && a.placa_verif !== monthName(a.__techno?.vencimiento),
     endTitle: 'No pudimos verificar tu moto',
     endText: 'La información no coincide con la placa ingresada, por lo que no podemos continuar con la encuesta. Gracias por tu tiempo.',
-  },
-  {
-    id: 'q2', section: 'I', type: 'single', required: true, columns: 2,
-    title: '2. ¿Por favor dinos cuál es la marca de la motocicleta que utilizas principalmente?',
-    options: ['Bajaj', 'Suzuki', 'Hero', 'Akt motos', 'Honda', 'Yamaha', 'Royal enfield', 'KTM', 'Bmw motorrad', 'Sym'],
-    other: 'Otra (especifique)',
   },
   { id: 'q3', section: 'I', type: 'text', required: true, title: '3. ¿Podrías por favor decirnos cuál es el modelo de esa motocicleta?' },
   {
