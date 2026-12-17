@@ -20,7 +20,7 @@ const fieldClass =
   'w-full rounded-[10px] bg-field px-4 font-body text-[0.95rem] text-[#222] placeholder:text-[#222]/40 ' +
   'outline-none ring-2 ring-transparent transition focus:ring-coral/70'
 
-export function TextField({ step, value = '', onChange }) {
+export function TextField({ step, value = '', onChange, autoFocus = true, compact = false, invalid = false }) {
   const ref = useRef(null)
   const caret = useRef(null)
 
@@ -42,9 +42,10 @@ export function TextField({ step, value = '', onChange }) {
     onChange(v)
   }
   useEffect(() => {
+    if (!autoFocus) return
     const t = setTimeout(() => ref.current?.focus({ preventScroll: true }), 350)
     return () => clearTimeout(t)
-  }, [step.id])
+  }, [step.id, autoFocus])
 
   const common = {
     ref,
@@ -52,7 +53,8 @@ export function TextField({ step, value = '', onChange }) {
     onChange: handleChange,
     maxLength: step.maxLength,
     placeholder: step.placeholder ?? 'Escribe tu respuesta…',
-    className: fieldClass,
+    className: `${fieldClass} ${invalid ? '!ring-coral/70' : ''}`,
+    'aria-invalid': invalid || undefined,
   }
   return (
     <motion.div variants={item}>
@@ -71,10 +73,69 @@ export function TextField({ step, value = '', onChange }) {
             type={step.type === 'email' ? 'email' : step.mask === 'phoneCO' ? 'tel' : 'text'}
             inputMode={step.inputMode ?? (step.type === 'email' ? 'email' : undefined)}
             autoComplete={step.autoComplete ?? 'off'}
-            className={`${fieldClass} h-[3.45rem] sm:h-16 sm:text-lg ${step.prefix ? 'pl-[4.6rem] tracking-wider sm:pl-20' : ''} ${step.uppercase ? 'font-semibold uppercase tracking-[0.3em]' : ''}`}
+            className={`${fieldClass} ${invalid ? '!ring-coral/70' : ''} ${compact ? 'h-[3.45rem]' : 'h-[3.45rem] sm:h-16 sm:text-lg'} ${step.prefix ? 'pl-[4.6rem] tracking-wider sm:pl-20' : ''} ${step.uppercase ? 'font-semibold uppercase tracking-[0.3em]' : ''}`}
           />
         </div>
       )}
+    </motion.div>
+  )
+}
+
+/* ───────────── varios campos en un solo paso (datos de contacto) */
+export function GroupForm({ step, answers, onChange, errors = {} }) {
+  const ref = useRef(null)
+
+  // Enter pasa al siguiente campo; en el último, avanza el paso.
+  const onKeyDown = (e) => {
+    if (e.key !== 'Enter' || e.shiftKey) return
+    const inputs = [...ref.current.querySelectorAll('input')]
+    const i = inputs.indexOf(e.target)
+    if (i < 0 || i === inputs.length - 1) return
+    e.preventDefault()
+    e.stopPropagation()
+    inputs[i + 1].focus()
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      variants={container}
+      initial="hidden"
+      animate="show"
+      onKeyDown={onKeyDown}
+      className="grid gap-x-4 gap-y-5 sm:grid-cols-2"
+    >
+      {step.fields.map((f, i) => (
+        <motion.div key={f.id} variants={item} className={f.span === 2 ? 'sm:col-span-2' : ''}>
+          <label className="mb-2 flex items-baseline justify-between font-body text-sm text-white/80">
+            <span>
+              {f.label}
+              {f.required && <span className="ml-1 text-coral">*</span>}
+            </span>
+            {f.optional && <span className="text-xs text-muted">Opcional</span>}
+          </label>
+          <TextField
+            step={f}
+            value={answers[f.id] ?? ''}
+            onChange={(v) => onChange(f.id, v)}
+            autoFocus={i === 0}
+            compact
+            invalid={Boolean(errors[f.id])}
+          />
+          <AnimatePresence initial={false}>
+            {errors[f.id] && (
+              <motion.p
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="mt-1.5 font-body text-xs text-coral"
+              >
+                {errors[f.id]}
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      ))}
     </motion.div>
   )
 }

@@ -1,5 +1,5 @@
 // Definición del cuestionario SILLINES 2026.
-// Tipos de paso: info | single | multi | text | email | scale | matrix | rank
+// Tipos de paso: info | single | multi | text | email | scale | matrix | rank | group
 
 import { monthName, STRICT_PLATE_CHECK } from '../lib/api'
 
@@ -96,15 +96,29 @@ export const STEPS = [
     endText: 'Sin tu autorización para el tratamiento de datos no podemos continuar con la encuesta.',
   },
 
-  // ───────────── Datos de contacto
-  { id: 'q25', section: 'contacto', type: 'text', required: true, title: 'Nombre completo', autoComplete: 'name',
-    mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe tu nombre usando solo letras' },
-  { id: 'q26', section: 'contacto', type: 'text', required: false, title: 'Teléfono celular (WhatsApp)', inputMode: 'numeric', autoComplete: 'tel-national',
-    mask: 'phoneCO', prefix: '+57', placeholder: '300 123 4567',
-    pattern: /^3\d{2} \d{3} \d{4}$/, patternMsg: 'Escribe un celular colombiano de 10 dígitos que empiece por 3' },
-  { id: 'q27', section: 'contacto', type: 'email', required: true, title: 'Correo electrónico', autoComplete: 'email' },
-  { id: 'q28', section: 'contacto', type: 'text', required: true, title: 'Ciudad', autoComplete: 'address-level2',
-    mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe la ciudad usando solo letras' },
+  // ───────────── Datos de contacto (un solo paso)
+  {
+    id: 'contacto', section: 'contacto', type: 'group',
+    title: 'Tus datos de contacto',
+    hint: 'Los usaremos para validar tu encuesta y coordinar el pago de tu bono.',
+    fields: [
+      {
+        id: 'q25', type: 'text', required: true, label: 'Nombre completo', autoComplete: 'name', span: 2,
+        mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe tu nombre usando solo letras',
+      },
+      {
+        id: 'q26', type: 'text', required: false, label: 'Teléfono celular (WhatsApp)', optional: true,
+        inputMode: 'numeric', autoComplete: 'tel-national',
+        mask: 'phoneCO', prefix: '+57', placeholder: '300 123 4567',
+        pattern: /^3\d{2} \d{3} \d{4}$/, patternMsg: 'Escribe un celular colombiano de 10 dígitos que empiece por 3',
+      },
+      { id: 'q27', type: 'email', required: true, label: 'Correo electrónico', autoComplete: 'email', placeholder: 'nombre@correo.com' },
+      {
+        id: 'q28', type: 'text', required: true, label: 'Ciudad', autoComplete: 'address-level2', span: 2,
+        mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe la ciudad usando solo letras',
+      },
+    ],
+  },
 
   // ───────────── I
   {

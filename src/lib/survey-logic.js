@@ -5,6 +5,10 @@ export const OTHER = '__other__'
 export const NA = 'N/A'
 export const otherKey = (id) => `${id}__other`
 
+/** Pasos con los campos de los grupos expandidos (cada campo es una "pregunta" con su propio id). */
+export const flatSteps = (steps) =>
+  steps.flatMap((s) => (s.type === 'group' ? s.fields.map((f) => ({ ...f, title: f.label, section: s.section })) : [s]))
+
 export const getVisibleSteps = (answers) =>
   STEPS.filter((s) => !s.showIf || s.showIf(answers))
 
@@ -16,6 +20,8 @@ export function validateStep(step, answers) {
   const empty = 'Esta pregunta es obligatoria'
 
   switch (step.type) {
+    case 'group':
+      return step.fields.map((f) => validateStep(f, answers)).find(Boolean) ?? null
     case 'info':
       return null
     case 'single':
@@ -47,12 +53,22 @@ export function validateStep(step, answers) {
   }
 }
 
+/** Errores por campo de un paso con grupo: { [idCampo]: mensaje }. */
+export function fieldErrors(step, answers) {
+  const out = {}
+  for (const f of step.fields ?? []) {
+    const e = validateStep(f, answers)
+    if (e) out[f.id] = e
+  }
+  return out
+}
+
 /** ¿El paso ya tiene respuesta válida? (para la barra lateral) */
 export const isStepDone = (step, answers) => validateStep(step, answers) === null
 
 /** Respuestas legibles para guardar/enviar. */
 export function serialize(answers) {
-  const visible = getVisibleSteps(answers)
+  const visible = flatSteps(getVisibleSteps(answers))
   const out = {}
   for (const s of visible) {
     if (s.type === 'info') continue
@@ -89,7 +105,7 @@ const text = (v, extra) =>
  */
 export function toSheetRow(answers, estado) {
   const row = { Fecha: new Date().toISOString(), Estado: estado }
-  for (const s of STEPS) {
+  for (const s of flatSteps(STEPS)) {
     if (s.type === 'info') continue
     const label = `${s.id} · ${short(s.title)}`
     const v = answers[s.id]

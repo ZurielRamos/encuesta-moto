@@ -3,9 +3,9 @@ import { AnimatePresence, motion } from 'motion/react'
 import { PRIVACY_PATH, SECTIONS, SURVEY_TITLE } from './data/survey'
 import DataPolicy from './components/DataPolicy'
 import { buildMonthOptions, fetchTecnomecanica, sendToSheet } from './lib/api'
-import { getVisibleSteps, serialize, toSheetRow, validateStep } from './lib/survey-logic'
+import { fieldErrors, getVisibleSteps, serialize, toSheetRow, validateStep } from './lib/survey-logic'
 import { Backdrop, Button, Logo, ProgressBar, Screen, SectionRail } from './components/Chrome'
-import { Info, Matrix, MultiChoice, Rank, Scale, SingleChoice, TextField } from './components/inputs'
+import { GroupForm, Info, Matrix, MultiChoice, Rank, Scale, SingleChoice, TextField } from './components/inputs'
 
 const AUTO_ADVANCE_MS = 420
 
@@ -74,7 +74,7 @@ function Survey() {
       const s = list[i]
       const err = validateStep(s, current)
       if (err) {
-        setError(err)
+        setError(s.type === 'group' ? 'Revisa los campos marcados' : err)
         setShake((n) => n + 1)
         return
       }
@@ -120,9 +120,9 @@ function Survey() {
     setStepId(steps[index - 1].id)
   }, [index, steps])
 
-  const setValue = (id, value, { auto = false } = {}) => {
+  const setValue = (id, value, { auto = false, keepError = false } = {}) => {
     clearTimer()
-    setError(null)
+    if (!keepError) setError(null)
     const next = { ...answers, [id]: value }
     setAnswers(next)
     if (auto) timer.current = setTimeout(() => goNext(next), AUTO_ADVANCE_MS)
@@ -188,7 +188,7 @@ function Survey() {
       </header>
       </div>
 
-      <main className="mx-auto w-[min(100%-2rem,1285px)] pb-32">
+      <main className="mx-auto w-[min(100%-2rem,1285px)] pb-32 pt-6 sm:pt-10">
         {phase === 'welcome' && (
           <Screen id="welcome">
             <Welcome onStart={start} />
@@ -390,8 +390,10 @@ function Closing({ title, text, note, button, onClick, ok }) {
   )
 }
 
-function StepBody({ step: rawStep, answers, setValue, setExtra, error, shake, loading }) {
+function StepBody({ step: rawStep, answers, setValue, setExtra, error: rawError, shake, loading }) {
   const step = rawStep.dynamic === 'techno' ? { ...rawStep, options: answers.__techno?.options ?? [] } : rawStep
+  // En los pasos con varios campos el aviso general solo se muestra mientras quede algún campo con error.
+  const error = rawStep.type === 'group' && rawError && !Object.keys(fieldErrors(rawStep, answers)).length ? null : rawError
   const v = answers[step.id]
   const section = SECTIONS.find((s) => s.id === step.section)
 
@@ -410,6 +412,8 @@ function StepBody({ step: rawStep, answers, setValue, setExtra, error, shake, lo
         )
       case 'multi':
         return <MultiChoice step={step} answers={answers} onSet={setExtra} onChange={(val) => setValue(step.id, val)} />
+      case 'group':
+        return <GroupForm step={step} answers={answers} errors={error ? fieldErrors(step, answers) : {}} onChange={(id, val) => setValue(id, val, { keepError: true })} />
       case 'text':
       case 'email':
         return <TextField step={step} value={v} onChange={(val) => setValue(step.id, val)} />
