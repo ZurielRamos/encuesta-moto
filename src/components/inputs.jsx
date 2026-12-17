@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { NA, OTHER, otherKey } from '../lib/survey-logic'
 import { MASKS, caretAfterMask } from '../lib/masks'
+import { PRIVACY_PATH } from '../data/survey'
 
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const spring = { type: 'spring', stiffness: 500, damping: 32 }
@@ -409,17 +410,25 @@ export function Rank({ step, value = [], onChange }) {
 /* ───────────── texto informativo (consentimiento) */
 export function Info({ step }) {
   return (
-    <motion.div
-      variants={item}
-      initial="hidden"
-      animate="show"
-      className="max-h-[48vh] space-y-3 overflow-y-auto rounded-[10px] border border-line bg-white/[0.02] p-5 pr-4 font-body text-sm leading-relaxed text-white/75"
-    >
-      {step.paragraphs.map((p, i) => (
-        <p key={i} className={i === 0 ? 'text-white' : ''}>
-          {p}
-        </p>
-      ))}
+    <motion.div variants={item} initial="hidden" animate="show">
+      <div className="max-h-[48vh] space-y-3 overflow-y-auto rounded-[10px] border border-line bg-white/[0.02] p-5 pr-4 font-body text-sm leading-relaxed text-white/75">
+        {step.paragraphs.map((p, i) => (
+          <p key={i} className={i === 0 ? 'text-white' : ''}>
+            {p}
+          </p>
+        ))}
+      </div>
+      <a
+        href={PRIVACY_PATH}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-3 inline-flex items-center gap-1.5 font-body text-sm text-coral underline-offset-4 hover:underline"
+      >
+        Abrir el tratamiento de datos en una página aparte
+        <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5" />
+        </svg>
+      </a>
     </motion.div>
   )
 }

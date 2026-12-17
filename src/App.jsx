@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { SECTIONS, SURVEY_TITLE } from './data/survey'
+import { PRIVACY_PATH, SECTIONS, SURVEY_TITLE } from './data/survey'
+import DataPolicy from './components/DataPolicy'
 import { buildMonthOptions, fetchTecnomecanica, sendToSheet } from './lib/api'
 import { getVisibleSteps, serialize, toSheetRow, validateStep } from './lib/survey-logic'
 import { Backdrop, Button, Logo, ProgressBar, Screen, SectionRail } from './components/Chrome'
@@ -14,7 +15,22 @@ const stepVariants = {
   exit: (dir) => ({ opacity: 0, x: dir * -70, filter: 'blur(8px)' }),
 }
 
+/** Ruta mínima por hash (funciona en cualquier hosting, sin configuración). */
+const useHash = () => {
+  const [hash, setHash] = useState(window.location.hash)
+  useEffect(() => {
+    const h = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', h)
+    return () => window.removeEventListener('hashchange', h)
+  }, [])
+  return hash
+}
+
 export default function App() {
+  return useHash() === PRIVACY_PATH ? <DataPolicy /> : <Survey />
+}
+
+function Survey() {
   const [phase, setPhase] = useState('welcome') // welcome | survey | done | ended
   const [answers, setAnswers] = useState({})
   const [stepId, setStepId] = useState(null)

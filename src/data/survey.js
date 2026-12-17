@@ -63,6 +63,9 @@ const CARACTERISTICAS = [
 
 const has = (a, key, value) => Array.isArray(a[key]) && a[key].includes(value)
 
+export const PRIVACY_EMAIL = 'contact@strategee.us'
+export const PRIVACY_PATH = '#/tratamiento-de-datos'
+
 export const CONSENT_TEXT = [
   'Introducción: Buenos días/tardes. Estamos realizando un estudio sobre el uso de motocicletas y algunos de sus componentes.',
   'Importante: Autorización para el tratamiento de datos personales. Strategee LLC, compañía americana domiciliada en Boca Ratón e inscrita en el registro Público de compañías del estado de La Florida en Estados Unidos. En adelante “Strategee”.',
@@ -72,7 +75,7 @@ export const CONSENT_TEXT = [
   'Se entiende por tratamiento de datos personales: recolectar, almacenar, mantener, usar, transferir y/o transmitir tanto local como internacionalmente sus datos personales. El tratamiento de datos sensibles tiene el carácter de facultativo.',
   'Esta autorización permanecerá vigente, hasta tanto sea revocada según los eventos previstos en la ley, sin que pueda ser revocada total o parcialmente, en vigencia del registro y en virtud de las normas jurídicas que obliguen a Strategee y/o a la compañía contratante a mantener la información en sus bases de datos. En caso de que el Usuario solicite la supresión de sus datos personales, Strategee procederá a suprimir aquella información personal que no sea requerida para el cumplimiento de obligaciones de ley.',
   'Strategee tiene su Política de Tratamiento de Datos Personales disponible para consulta en su página web www.strategee.us, en cumplimiento de lo establecido en la Ley 1581 de 2012, el Decreto 1377 de 2013 y demás normas reglamentarias.',
-  'Por último, le informamos que usted puede ejercer sus derechos a conocer, actualizar, rectificar y solicitar la supresión de sus datos personales en cualquier momento, y siempre que una ley especial no lo impida.',
+  'Por último, le informamos que usted puede ejercer sus derechos a conocer, actualizar, rectificar y solicitar la supresión de sus datos personales en cualquier momento, y siempre que una ley especial no lo impida. El canal dispuesto para este asunto es: ' + PRIVACY_EMAIL + '.',
 ]
 
 export const STEPS = [
