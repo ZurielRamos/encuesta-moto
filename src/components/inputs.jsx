@@ -122,6 +122,15 @@ export function GroupForm({ step, answers, onChange, errors = {} }) {
             compact
             invalid={Boolean(errors[f.id])}
           />
+          {f.note && (
+            <div className="mt-3 flex items-start gap-2.5 rounded-[10px] border border-coral/30 bg-coral/[0.06] px-3.5 py-3">
+              <svg viewBox="0 0 24 24" className="mt-0.5 size-4 shrink-0 text-coral" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v5M12 16.5v.01" />
+              </svg>
+              <p className="font-body text-xs leading-relaxed text-white/80">{f.note}</p>
+            </div>
+          )}
           <AnimatePresence initial={false}>
             {errors[f.id] && (
               <motion.p

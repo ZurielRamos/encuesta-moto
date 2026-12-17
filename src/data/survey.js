@@ -7,8 +7,6 @@ export const SURVEY_TITLE = 'SILLINES 2026'
 
 export const SECTIONS = [
   { id: 'aut', label: 'Autorización' },
-  { id: 'marca', label: 'Tu moto' },
-  { id: 'contacto', label: 'Tus datos' },
   { id: 'I', label: 'La moto y su uso' },
   { id: 'II', label: 'Relación con el sillín' },
   { id: 'III', label: 'Telas frías' },
@@ -16,6 +14,7 @@ export const SECTIONS = [
   { id: 'V', label: 'Preferencia y compra' },
   { id: 'VI', label: 'Relevancia en la compra' },
   { id: 'VII', label: 'Perfil del encuestado' },
+  { id: 'contacto', label: 'Tus datos' },
 ]
 
 const SI_NO = ['Si', 'No']
@@ -99,34 +98,10 @@ export const STEPS = [
 
   // ───────────── Marca de la moto (primera pregunta tras los términos)
   {
-    id: 'q2', section: 'marca', type: 'single', required: true, columns: 2,
+    id: 'q2', section: 'I', type: 'single', required: true, columns: 2,
     title: '1. ¿Por favor dinos cuál es la marca de la motocicleta que utilizas principalmente?',
     options: ['Bajaj', 'Suzuki', 'Hero', 'Akt motos', 'Honda', 'Yamaha', 'Royal enfield', 'KTM', 'Bmw motorrad', 'Sym'],
     other: 'Otra (especifique)',
-  },
-
-  // ───────────── Datos de contacto (un solo paso)
-  {
-    id: 'contacto', section: 'contacto', type: 'group',
-    title: 'Tus datos de contacto',
-    hint: 'Los usaremos para validar tu encuesta y coordinar el pago de tu bono.',
-    fields: [
-      {
-        id: 'q25', type: 'text', required: true, label: 'Nombre completo', autoComplete: 'name', span: 2,
-        mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe tu nombre usando solo letras',
-      },
-      {
-        id: 'q26', type: 'text', required: false, label: 'Teléfono celular (WhatsApp)', optional: true,
-        inputMode: 'numeric', autoComplete: 'tel-national',
-        mask: 'phoneCO', prefix: '+57', placeholder: '300 123 4567',
-        pattern: /^3\d{2} \d{3} \d{4}$/, patternMsg: 'Escribe un celular colombiano de 10 dígitos que empiece por 3',
-      },
-      { id: 'q27', type: 'email', required: true, label: 'Correo electrónico', autoComplete: 'email', placeholder: 'nombre@correo.com' },
-      {
-        id: 'q28', type: 'text', required: true, label: 'Ciudad', autoComplete: 'address-level2', span: 2,
-        mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe la ciudad usando solo letras',
-      },
-    ],
   },
 
   // ───────────── I
@@ -327,5 +302,29 @@ export const STEPS = [
     title: '28. ¿En cuál estrato vives?',
     options: ['1', '2', '3', '4', '5', '6'],
     compact: true,
+  },
+  // ───────────── Datos de contacto (último paso)
+  {
+    id: 'contacto', section: 'contacto', type: 'group',
+    title: 'Tus datos de contacto',
+    hint: 'Último paso: los usaremos para validar tu encuesta y coordinar el pago de tu bono.',
+    fields: [
+      {
+        id: 'q25', type: 'text', required: true, label: 'Nombre completo', autoComplete: 'name', span: 2,
+        mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe tu nombre usando solo letras',
+      },
+      {
+        id: 'q26', type: 'text', required: false, label: 'Teléfono celular (WhatsApp)', optional: true, span: 2,
+        note: 'Este número debe tener WhatsApp activo: te contactaremos por ahí para verificar tu encuesta y realizar el pago de tu bono.',
+        inputMode: 'numeric', autoComplete: 'tel-national',
+        mask: 'phoneCO', prefix: '+57', placeholder: '300 123 4567',
+        pattern: /^3\d{2} \d{3} \d{4}$/, patternMsg: 'Escribe un celular colombiano de 10 dígitos que empiece por 3',
+      },
+      { id: 'q27', type: 'email', required: true, label: 'Correo electrónico', autoComplete: 'email', placeholder: 'nombre@correo.com' },
+      {
+        id: 'q28', type: 'text', required: true, label: 'Ciudad', autoComplete: 'address-level2',
+        mask: 'letters', pattern: /^\p{L}[\p{L}\s'.-]+$/u, patternMsg: 'Escribe la ciudad usando solo letras',
+      },
+    ],
   },
 ]
