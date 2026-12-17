@@ -167,7 +167,8 @@ function Survey() {
       <Backdrop />
       <ProgressBar value={progress} />
 
-      <header className="mx-auto flex w-[min(100%-2rem,1285px)] items-center justify-between py-6 sm:py-8">
+      <div className="sticky top-0 z-20 bg-bg/70 backdrop-blur-md">
+      <header className="mx-auto flex w-[min(100%-2rem,1285px)] items-center justify-between py-4 sm:py-5">
         <Logo />
         <div className="flex items-center gap-4 sm:gap-6">
           <a
@@ -185,6 +186,7 @@ function Survey() {
           )}
         </div>
       </header>
+      </div>
 
       <main className="mx-auto w-[min(100%-2rem,1285px)] pb-32">
         {phase === 'welcome' && (
@@ -195,7 +197,7 @@ function Survey() {
 
         {phase === 'survey' && step && (
           <div className="grid gap-12 lg:grid-cols-[17rem_1fr] xl:gap-20">
-            <aside className="sticky top-8 hidden self-start lg:block">
+            <aside className="sticky top-32 hidden self-start lg:block">
               <SectionRail steps={steps} index={index} />
             </aside>
 
